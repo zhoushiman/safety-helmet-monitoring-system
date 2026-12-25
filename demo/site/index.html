@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="安全帽智能监测与告警系统：RTSP 视频检测、PLC 声光报警、语音提醒与违规截图留存。离线回放演示。">
+  <title>安全帽智能监测与告警系统</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span>SAFETY HELMET · AI VISION</div>
+        <h1>安全帽智能监测与告警系统</h1>
+        <p class="subtitle">视频接入　→　YOLOv8n 检测　→　声光告警　→　语音提醒　→　截图留证</p>
+      </div>
+      <div class="top-status"><span class="status-dot"></span>离线回放演示 · 不连接现场硬件</div>
+    </header>
+
+    <main>
+      <div class="main-grid">
+        <section class="card feed-card">
+          <div class="card-head">
+            <div><span class="kicker">CAM 01 / RECORDED FRAME</span><h2>检测画面</h2></div>
+            <div class="record-tag">原始实机记录截图 · 背景已脱敏</div>
+          </div>
+          <div class="video-frame" id="videoFrame">
+            <div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div>
+            <img src="assets/detection_person.png" alt="原始检测截图：一人未佩戴安全帽，模型标注 no_hat 0.85">
+            <div class="cam-label"><span>●</span> CAM 01　<em>历史帧</em></div>
+            <div class="detect-label"><span>no_hat</span> 0.85</div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="detect-summary">
+            <div class="summary-main"><span class="summary-mark red"></span><div><small>违规判定</small><strong>发现未佩戴安全帽</strong></div></div>
+            <div class="counts">
+              <div><small>未佩戴</small><b class="red-num">1</b><span>人</span></div>
+              <div><small>已佩戴</small><b class="green-num">0</b><span>人</span></div>
+              <div><small>检测置信度</small><b class="cyan-num">0.85</b></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="card alarm-card">
+            <div class="card-head compact"><div><span class="kicker">ALERT STATUS</span><h2>告警状态</h2></div><span class="live-tag" id="alarmTag">回放就绪</span></div>
+            <div class="alarm-hero">
+              <div class="alarm-orb" id="alarmOrb"><span class="orb-ring"></span><span class="orb-icon">!</span></div>
+              <div><h3 id="alarmTitle">等待回放</h3><p id="alarmDetail">点击下方按钮，回看一次完整告警链路</p></div>
+            </div>
+            <div class="device-row">
+              <div class="device" id="lampDevice"><span class="lamp"></span><div><small>红灯　D2502</small><b id="lampText">待机</b></div></div>
+              <div class="device" id="buzzerDevice"><span class="buzzer">◖))</span><div><small>蜂鸣器　D2503</small><b id="buzzerText">待机</b></div></div>
+            </div>
+            <ol class="steps">
+              <li data-step="1"><span class="step-no">01</span><div><b>违规检测</b><small>模型识别：未佩戴安全帽</small></div><i class="step-state"></i></li>
+              <li data-step="2"><span class="step-no">02</span><div><b>声光报警</b><small>Modbus-TCP 写入 PLC 寄存器</small></div><i class="step-state"></i></li>
+              <li data-step="3"><span class="step-no">03</span><div><b>语音提醒</b><small>离线语音播报安全提示</small></div><i class="step-state"></i></li>
+              <li data-step="4"><span class="step-no">04</span><div><b>证据留存</b><small>带框截图上传 MinIO</small></div><i class="step-state"></i></li>
+            </ol>
+            <button id="playButton" type="button"><span class="btn-icon">▶</span><span id="btnLabel">播放一次告警链路</span></button>
+            <p class="demo-note">回放依据原始项目端到端测试记录；动画只用于展示流程，不表示当前再次连接了摄像头、PLC、语音服务器或 MinIO。</p>
+          </section>
+        </aside>
+      </div>
+
+      <div class="bottom-grid">
+        <section class="card metrics-card">
+          <div class="card-head compact"><div><span class="kicker">MODEL SNAPSHOT</span><h2>YOLOv8n 检测模型</h2></div><span class="small-tag">30 epochs · 640×640 · batch 16</span></div>
+          <div class="metric-grid">
+            <div><span>mAP@0.5</span><strong>93.3%</strong><small>平均精度</small></div>
+            <div><span>mAP@0.5:0.95</span><strong>59.9%</strong><small>更严格阈值</small></div>
+            <div><span>Recall</span><strong>86.7%</strong><small>召回率</small></div>
+            <div><span>Precision</span><strong>93.6%</strong><small>精确率</small></div>
+          </div>
+          <p class="metric-note">表中为项目验证集记录：607 张图像、9925 个标签；不等同于现场长期实测。</p>
+        </section>
+        <section class="card pipeline-card">
+          <div class="card-head compact"><div><span class="kicker">END-TO-END FLOW</span><h2>从画面到现场处置</h2></div><span class="small-tag">原始测试：1 人未佩戴</span></div>
+          <div class="pipeline">
+            <div><span>01</span><b>RTSP 抽帧</b><small>主线程持续读流</small></div><i>→</i>
+            <div><span>02</span><b>并行推理</b><small>3 个工作线程</small></div><i>→</i>
+            <div><span>03</span><b>违规判定</b><small>no_hat 目标计数</small></div><i>→</i>
+            <div><span>04</span><b>声光 + 语音</b><small>PLC 联动 / 离线播报</small></div><i>→</i>
+            <div><span>05</span><b>截图留存</b><small>标注框 / MinIO</small></div>
+          </div>
+          <div class="evidence-row"><span>原始测试现象</span><b>红灯点亮</b><b>蜂鸣器启动</b><b>语音播报成功</b><b>违规截图已上传</b></div>
+        </section>
+      </div>
+    </main>
+    <footer><span>安全帽智能监测与告警系统 · 公开整理版</span><span>源码 / 权重 / 运行说明见仓库 README</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
