@@ -5,7 +5,7 @@ from ultralytics import YOLO
 os.environ["OPENCV_FFMPEG_DEBUG"] = "0"  # 屏蔽 ffmpeg 日志
 
 RTSP_URL = os.getenv("RTSP_URL", "rtsp://user:password@192.0.2.240:554/cam/realmonitor?channel=1&subtype=0")
-MODEL_PATH = os.getenv("MODEL_PATH", "./3223005202_Safety_check/weight/best.pt")
+MODEL_PATH = os.getenv("MODEL_PATH", "./Safety_check/weight/best.pt")
 CONF_THRESHOLD = 0.5
 
 print("🚀 启动独立测试脚本，按 'q' 退出画面窗口")

@@ -28,21 +28,21 @@ def import_from_path(module_name, file_path):
 # 导入安全帽检测组件
 Safety_ops = import_from_path(
     'safety_ops',
-    os.path.join(BASE_DIR, '3223005202_Safety_check', 'operations.py')
+    os.path.join(BASE_DIR, 'Safety_check', 'operations.py')
 )
 Safety = Safety_ops.Safety   # 取出 Safety 函数
 
 # 导入语音组件
 Voice_ops = import_from_path(
     'voice_ops',
-    os.path.join(BASE_DIR, '3223005202_voice', 'operations.py')
+    os.path.join(BASE_DIR, 'voice', 'operations.py')
 )
 voice = Voice_ops.voice      # 取出 voice 函数
 
 # 导入PLC写入函数
 PLC_ops = import_from_path(
     'plc_ops',
-    os.path.join(BASE_DIR, 'hardware', '3223005202_hc_data_write', 'operations.py')
+    os.path.join(BASE_DIR, 'hardware', 'hc_data_write', 'operations.py')
 )
 hc_data_write = PLC_ops.hc_data_write      # 取出 hc_data_write 函数
   

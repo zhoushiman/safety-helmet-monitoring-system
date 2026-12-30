@@ -107,18 +107,18 @@ python demo\infer_image.py --source 你的图片.jpg --output 标注结果.jpg
 
 ```text
 safety-helmet-monitoring-system/
-├─ 3223005202_Safety_check/       # 原始检测组件（脱敏与可移植性修复）
+├─ Safety_check/                  # 检测组件：YOLOv8n 推理与违规判定
 │  ├─ operations.py               # YOLOv8n、多线程抽帧推理、违规判定、截图上传
 │  ├─ weight/
 │  │  ├─ best2.pt                 # 当前推理加载的权重（6.2 MB）
 │  │  └─ best.pt                  # 保留的早期权重（22.6 MB）
 │  ├─ routes.py / init.py / server.py / functions.py
 │  └─ requirements.txt / README.md / Dockerfile
-├─ 3223005202_voice/              # 原始语音告警组件，TCP 通知 + pyttsx3 离线播报
-├─ hardware/3223005202_hc_data_write/ # PLC 写寄存器模块（脱敏）
-├─ connect_to_jiankong.py         # 原始 RTSP 单路预览与检测脚本
+├─ voice/                         # 语音告警组件：TCP 通知 + pyttsx3 离线播报
+├─ hardware/hc_data_write/        # PLC 写寄存器模块，D2502 红灯、D2503 蜂鸣器
+├─ connect_to_jiankong.py         # RTSP 单路预览与检测脚本
 ├─ label_change.py                # VOC XML → YOLO 标签转换
-├─ test.py                        # 原始端到端编排脚本（脱敏）
+├─ test.py                        # 端到端编排：检测 → 声光 → 语音 → 留存
 ├─ demo/
 │  ├─ demo_server.py              # 标准库 HTTP 回放演示服务
 │  ├─ infer_image.py              # 可选的真实模型单图推理脚本

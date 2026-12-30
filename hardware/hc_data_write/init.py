@@ -6,7 +6,6 @@ import os
 
 import routes
 import server
-import operations
 
 
 class Config(object):
@@ -39,7 +38,7 @@ if env.get("isdp.instance-id") is None:
 cfg = Config(server_id=env.get("isdp.instance-id"), device_ip=env.get("isdp.instance-ip", env.get("isdp.instance-id")))
 
 if __name__ == '__main__':
-    print("project: ", '3223005202_Safety_check')
+    print("project: ", 'hc_data_write')
     print("启动参数: ", envStr)
     addr = env.get("isdp.nacos", "http://nacos:8848")
 
@@ -50,4 +49,3 @@ if __name__ == '__main__':
     routes.refresh(cfg)
 
     server.init_mqtt()
-

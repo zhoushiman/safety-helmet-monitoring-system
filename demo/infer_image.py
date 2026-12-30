@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = ROOT / "3223005202_Safety_check" / "weight" / "best2.pt"
+DEFAULT_MODEL = ROOT / "Safety_check" / "weight" / "best2.pt"
 
 
 def main() -> None:
